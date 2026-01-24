@@ -1,226 +1,154 @@
-<div
-    x-data="mobileNav()"
-    x-init="init()"
+<div 
+    x-data="enterpriseNav()" 
+    x-init="init()" 
     @keydown.escape.window="close()"
+    class="font-sans antialiased text-slate-900"
 >
-
-<header
-    :class="{ 'shadow-2xl bg-[var(--color-brand-purple-900)]/95 backdrop-blur-md border-b border-white/10': scrolled }"
-    class="fixed top-0 inset-x-0 z-40 bg-gradient-to-b from-[var(--color-brand-purple-900)] via-[var(--color-brand-purple-900)] to-[var(--color-brand-purple-900)] transition-all duration-500"
->
-    {{-- TOP BAR --}}
-    <div class="hidden md:block bg-gradient-to-r from-[var(--color-brand-purple-950)] to-[var(--color-brand-purple-900)] text-white text-sm">
-        <div class="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between">
-            <div class="flex items-center gap-1 text-white/80">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
-                </svg>
-                <span>123 University Drive, Academic City</span>
+    {{-- 1. TOP UTILITY STRIP --}}
+    <div class="hidden lg:block bg-slate-900 text-white/70 py-2 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center text-[12px] font-medium tracking-wide">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-2">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    System Status: Operational
+                </span>
+                <span class="w-px h-3 bg-white/20"></span>
+                <a href="/investors" class="hover:text-white transition-colors">Investor Relations</a>
             </div>
-            <div class="flex gap-6">
+            <div class="flex items-center gap-6">
                 @foreach($utilityMenu?->items ?? [] as $item)
-                    <a
-                        href="{{ $item->url }}"
-                        class="text-white/90 hover:text-white transition-all duration-300 hover:scale-105 inline-flex items-center gap-1 group"
-                    >
-                        {{ $item->title }}
-                        <svg class="w-3 h-3 opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
-                        </svg>
-                    </a>
+                    <a href="{{ $item->url }}" class="hover:text-white transition-colors">{{ $item->title }}</a>
                 @endforeach
+                <a href="/login" class="flex items-center gap-1 text-white hover:text-indigo-400 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                    Client Login
+                </a>
             </div>
         </div>
     </div>
 
-    {{-- MAIN NAV --}}
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center gap-6">
-        {{-- LOGO --}}
-        <a href="/" class="shrink-0 group">
-            <div class="relative">
-                <img src="{{ asset('images/EAMU.png') }}" class="h-12 md:h-16 transition-all duration-500 group-hover:scale-105" alt="University Logo">
-                <div class="absolute -inset-2 bg-gradient-to-r from-pink-500/0 via-purple-500/0 to-blue-500/0 group-hover:from-pink-500/10 group-hover:via-purple-500/10 group-hover:to-blue-500/10 rounded-lg blur-xl transition-all duration-500 pointer-events-none"></div>
+    {{-- 2. MAIN NAVIGATION --}}
+    <header 
+        :class="{ 'bg-white/95 shadow-sm border-slate-200': scrolled, 'bg-white border-transparent': !scrolled }"
+        class="sticky top-0 z-40 w-full backdrop-blur-md border-b transition-all duration-300"
+    >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex h-20 items-center justify-between">
+                
+                {{-- LOGO SECTION --}}
+                <div class="flex-shrink-0">
+                    <a href="/" class="flex items-center gap-2 group">
+                        <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center transition-transform group-hover:rotate-3">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <div class="flex flex-col leading-none">
+                            <span class="text-xl font-black tracking-tighter text-slate-900 uppercase">EAMU</span>
+                            <span class="text-[10px] font-bold tracking-[0.2em] text-slate-400 uppercase">Enterprise</span>
+                        </div>
+                    </a>
+                </div>
+
+                {{-- DESKTOP LINKS --}}
+                <nav class="hidden lg:flex items-center gap-2">
+                    @foreach($mainMenu->items ?? [] as $item)
+                        <div class="relative group">
+                            <a 
+                                href="{{ $item->url }}" 
+                                class="px-4 py-2 text-[14px] font-bold text-slate-600 hover:text-indigo-600 rounded-md transition-all flex items-center gap-1"
+                            >
+                                {{ $item->title }}
+                                @if(isset($item->has_children))
+                                <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                @endif
+                            </a>
+                            <span class="absolute bottom-0 left-4 right-4 h-0.5 bg-indigo-600 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                        </div>
+                    @endforeach
+                </nav>
+
+                {{-- DESKTOP CTAS --}}
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="/contact" class="px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-100 rounded-lg transition-colors">
+                        Talk to Sales
+                    </a>
+                    <a href="/get-started" class="bg-indigo-600 text-white px-6 py-2.5 rounded-lg text-sm font-bold hover:bg-indigo-700 transition-all shadow-md shadow-indigo-100 ring-1 ring-indigo-700/10">
+                        Get Started
+                    </a>
+                </div>
+
+                {{-- MOBILE TOGGLE --}}
+                <button @click="toggle()" class="lg:hidden p-2.5 rounded-lg bg-slate-50 text-slate-600 hover:bg-slate-100 transition-all border border-slate-200">
+                    <svg x-show="!open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16"/></svg>
+                    <svg x-show="open" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
             </div>
-        </a>
+        </div>
+    </header>
 
-        {{-- DESKTOP NAV --}}
-        <nav class="ml-auto hidden lg:flex items-center gap-2">
-            @foreach($mainMenu->items ?? [] as $item)
-                <a
-                    href="{{ $item->url }}"
-                    class="relative px-4 py-2 font-semibold uppercase text-white/90 hover:text-white transition-all duration-300 group"
-                >
-                    {{ $item->title }}
-                    <span class="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-yellow-400 to-pink-400 group-hover:w-4/5 group-hover:left-[10%] transition-all duration-300"></span>
-                    <span class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-yellow-400 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
-                </a>
-            @endforeach
-            
-            {{-- CTA BUTTON --}}
-            <a href="/apply" class="ml-4 px-6 py-2.5 rounded-full bg-gradient-to-r from-yellow-400 to-yellow-500 text-purple-900 font-semibold hover:from-yellow-300 hover:to-yellow-400 transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-lg hover:shadow-yellow-500/25">
-                Apply Now
-            </a>
-        </nav>
+    {{-- 3. MOBILE SIDE PANEL --}}
+    <div x-show="open" class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
+        {{-- Backdrop --}}
+        <div 
+            x-show="open" 
+            x-transition:enter="ease-out duration-300" 
+            x-transition:enter-start="opacity-0" 
+            x-transition:enter-end="opacity-100" 
+            class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" 
+            @click="close()"
+        ></div>
 
-        {{-- MOBILE BUTTON --}}
-        <button
-            @click="toggle()"
-            class="ml-auto lg:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition-all duration-300 group"
-            aria-label="Toggle menu"
+        {{-- Panel --}}
+        <aside 
+            x-show="open" 
+            x-transition:enter="transition ease-in-out duration-400 transform" 
+            x-transition:enter-start="translate-x-full" 
+            x-transition:enter-end="translate-x-0" 
+            x-transition:leave="transition ease-in-out duration-400 transform" 
+            x-transition:leave-start="translate-x-0" 
+            x-transition:leave-end="translate-x-full"
+            class="fixed inset-y-0 right-0 w-[85%] max-w-sm bg-white shadow-2xl flex flex-col"
         >
-            <div class="relative w-6 h-6">
-                <span :class="open ? 'rotate-45 translate-y-1' : '-translate-y-1.5'" 
-                      class="absolute left-0 w-full h-0.5 bg-white rounded-full transition-all duration-300"></span>
-                <span :class="open ? 'opacity-0' : 'opacity-100'" 
-                      class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 bg-white rounded-full transition-all duration-300"></span>
-                <span :class="open ? '-rotate-45 -translate-y-1' : 'translate-y-1.5'" 
-                      class="absolute left-0 w-full h-0.5 bg-white rounded-full transition-all duration-300"></span>
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                <span class="text-xs font-black uppercase tracking-widest text-slate-400">Navigation</span>
+                <button @click="close()" class="p-2 rounded-full hover:bg-white text-slate-400 shadow-sm border border-slate-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
             </div>
-        </button>
-    </div>
-</header>
 
-{{-- OVERLAY --}}
-<div
-    x-show="open"
-    x-cloak
-    x-transition:enter="transition-opacity duration-300"
-    x-transition:enter-start="opacity-0"
-    x-transition:enter-end="opacity-100"
-    x-transition:leave="transition-opacity duration-300"
-    x-transition:leave-start="opacity-100"
-    x-transition:leave-end="opacity-0"
-    @click="close()"
-    class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm lg:hidden"
-></div>
-
-{{-- DRAWER --}}
-<aside
-    x-show="open"
-    x-cloak
-    @click.stop
-    x-transition:enter="transition-transform duration-300"
-    x-transition:enter-start="-translate-x-full"
-    x-transition:enter-end="translate-x-0"
-    x-transition:leave="transition-transform duration-300"
-    x-transition:leave-start="translate-x-0"
-    x-transition:leave-end="-translate-x-full"
-
-    @touchstart.passive="startSwipe($event)"
-    @touchmove.passive="moveSwipe($event)"
-    @touchend="endSwipe()"
-
-    :style="drawerStyle"
-    class="fixed inset-y-0 left-0 z-60 w-4/5 max-w-sm
-           bg-gradient-to-b from-[var(--color-brand-purple-900)] to-[var(--color-brand-purple-800)]
-           shadow-2xl lg:hidden
-           transition-transform duration-300 will-change-transform touch-pan-y
-           border-r border-white/10"
->
-    {{-- DRAWER HEADER --}}
-    <div class="p-6 border-b border-white/10">
-        <div class="flex items-center justify-between mb-8">
-            <a href="/" class="group" @click="close()">
-                <img src="{{ asset('images/EAMU.png') }}" class="h-12 transition-transform duration-300 group-hover:scale-105" alt="University Logo">
-            </a>
-            <button @click="close()" class="p-2 rounded-lg hover:bg-white/10 transition-all duration-300">
-                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
-        </div>
-        
-        {{-- QUICK ACTIONS --}}
-        <div class="grid grid-cols-2 gap-3 mb-6">
-            <a href="/apply" class="px-4 py-2.5 rounded-lg bg-gradient-to-r from-yellow-400 to-yellow-500 text-purple-900 font-semibold text-center hover:from-yellow-300 hover:to-yellow-400 transition-all duration-300 transform hover:-translate-y-0.5">
-                Apply
-            </a>
-            <a href="/courses" class="px-4 py-2.5 rounded-lg bg-white/10 text-white font-semibold text-center hover:bg-white/20 transition-all duration-300 transform hover:-translate-y-0.5">
-                Courses
-            </a>
-        </div>
-    </div>
-
-    {{-- DRAWER CONTENT --}}
-    <div class="p-6 overflow-y-auto h-[calc(100vh-200px)]">
-        <nav class="space-y-1">
-            @foreach($mainMenu->items ?? [] as $item)
-                <a
-                    href="{{ $item->url }}"
-                    @click="close()"
-                    class="flex items-center justify-between p-4 rounded-xl text-white/90 hover:text-white hover:bg-white/10 transition-all duration-300 group"
-                >
-                    <span class="font-semibold uppercase">{{ $item->title }}</span>
-                    <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-1" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
-                    </svg>
-                </a>
-            @endforeach
-        </nav>
-
-        {{-- UTILITY LINKS --}}
-        <div class="mt-8 pt-6 border-t border-white/10">
-            <h4 class="text-xs uppercase tracking-wider text-white/50 font-semibold mb-4">Quick Links</h4>
-            <div class="space-y-2">
-                @foreach($utilityMenu?->items ?? [] as $item)
-                    <a
-                        href="{{ $item->url }}"
-                        @click="close()"
-                        class="flex items-center gap-2 px-4 py-2 text-white/80 hover:text-white transition-all duration-300 group"
-                    >
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
-                        </svg>
-                        <span class="text-sm">{{ $item->title }}</span>
+            <nav class="flex-1 px-4 py-8 space-y-1 overflow-y-auto">
+                @foreach($mainMenu->items ?? [] as $item)
+                    <a href="{{ $item->url }}" class="flex items-center justify-between p-4 text-lg font-bold text-slate-800 hover:bg-indigo-50 hover:text-indigo-600 rounded-xl transition-all group">
+                        {{ $item->title }}
+                        <svg class="w-5 h-5 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                     </a>
                 @endforeach
-            </div>
-        </div>
+            </nav>
 
-        {{-- CONTACT INFO --}}
-        <div class="mt-8 p-4 rounded-xl bg-white/5 border border-white/10">
-            <h4 class="text-xs uppercase tracking-wider text-white/50 font-semibold mb-3">Contact</h4>
-            <div class="space-y-2">
-                <div class="flex items-center gap-2 text-sm text-white/80">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
-                    </svg>
-                    <span>123 University Drive</span>
-                </div>
-                <div class="flex items-center gap-2 text-sm text-white/80">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M2 3.5A1.5 1.5 0 013.5 2h1.148a1.5 1.5 0 011.465 1.175l.716 3.223a1.5 1.5 0 01-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 006.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 011.767-1.052l3.223.716A1.5 1.5 0 0118 15.352V16.5a1.5 1.5 0 01-1.5 1.5H15c-1.149 0-2.263-.15-3.326-.43A13.022 13.022 0 012.43 8.326 13.019 13.019 0 012 5V3.5z" clip-rule="evenodd"/>
-                    </svg>
-                    <span>+1 (555) 123-4567</span>
+            <div class="p-6 space-y-4 bg-slate-50 border-t border-slate-100">
+                <a href="/get-started" class="block w-full text-center bg-slate-900 text-white py-4 rounded-xl font-bold shadow-xl shadow-slate-200">
+                    Request a Demo
+                </a>
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="/login" class="flex items-center justify-center gap-2 py-3 text-sm font-bold text-slate-600 bg-white border border-slate-200 rounded-lg">
+                        Login
+                    </a>
+                    <a href="/support" class="flex items-center justify-center gap-2 py-3 text-sm font-bold text-slate-600 bg-white border border-slate-200 rounded-lg">
+                        Support
+                    </a>
                 </div>
             </div>
-        </div>
+        </aside>
     </div>
-</aside>
-
-{{-- EDGE SWIPE --}}
-<div
-    class="fixed inset-y-0 left-0 w-4 z-30 lg:hidden"
-    @touchstart.passive="edgeSwipeStart($event)"
-    @touchmove.passive="edgeSwipeMove($event)"
-    @touchend="edgeSwipeEnd()"
-></div>
-
-{{-- SPACER --}}
-<div class="h-[76px] lg:h-[96px]"></div>
-
 </div>
 
 <script>
-function mobileNav() {
+function enterpriseNav() {
     return {
         open: false,
         scrolled: false,
-        touchStartX: 0,
-        drawerOffset: 0,
-        isSwiping: false,
-        edgeSwipeStartX: 0,
-        edgeSwiping: false,
         
         init() {
             window.addEventListener('scroll', () => {
@@ -230,71 +158,12 @@ function mobileNav() {
         
         toggle() {
             this.open = !this.open;
-            if (this.open) {
-                document.body.classList.add('overflow-hidden');
-            } else {
-                document.body.classList.remove('overflow-hidden');
-            }
+            document.body.style.overflow = this.open ? 'hidden' : '';
         },
         
         close() {
             this.open = false;
-            document.body.classList.remove('overflow-hidden');
-        },
-        
-        startSwipe(e) {
-            this.touchStartX = e.touches[0].clientX;
-            this.drawerOffset = 0;
-            this.isSwiping = true;
-        },
-        
-        moveSwipe(e) {
-            if (!this.isSwiping) return;
-            
-            const currentX = e.touches[0].clientX;
-            this.drawerOffset = Math.min(currentX - this.touchStartX, 0);
-            
-            if (this.drawerOffset < -50) {
-                this.close();
-                this.isSwiping = false;
-            }
-        },
-        
-        endSwipe() {
-            this.isSwiping = false;
-            if (this.drawerOffset < -30) {
-                this.close();
-            }
-            this.drawerOffset = 0;
-        },
-        
-        edgeSwipeStart(e) {
-            this.edgeSwipeStartX = e.touches[0].clientX;
-            this.edgeSwiping = true;
-        },
-        
-        edgeSwipeMove(e) {
-            if (!this.edgeSwiping || this.open) return;
-            
-            const currentX = e.touches[0].clientX;
-            const deltaX = currentX - this.edgeSwipeStartX;
-            
-            if (deltaX > 30 && deltaX < 100) {
-                this.open = true;
-                document.body.classList.add('overflow-hidden');
-                this.edgeSwiping = false;
-            }
-        },
-        
-        edgeSwipeEnd() {
-            this.edgeSwiping = false;
-        },
-        
-        get drawerStyle() {
-            return {
-                transform: `translateX(${this.drawerOffset}px)`,
-                transition: this.isSwiping ? 'none' : 'transform 0.3s ease-out'
-            };
+            document.body.style.overflow = '';
         }
     }
 }
@@ -303,27 +172,9 @@ function mobileNav() {
 <style>
 [x-cloak] { display: none !important; }
 
-/* Smooth scroll behavior */
-html {
-    scroll-behavior: smooth;
-}
-
-/* Custom scrollbar for drawer */
-aside::-webkit-scrollbar {
-    width: 4px;
-}
-
-aside::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-}
-
-aside::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 10px;
-}
-
-aside::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.5);
+/* Custom selection color for that enterprise feel */
+::selection {
+    background: #e0e7ff;
+    color: #4338ca;
 }
 </style>

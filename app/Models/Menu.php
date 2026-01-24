@@ -12,4 +12,8 @@ class Menu extends Model
     {
         return $this->hasMany(MenuItem::class)->orderBy('sort_order');
     }
+    public function nodes()
+{
+    return $this->hasMany(MenuNode::class)->orderBy('sort_order');
+}
 }

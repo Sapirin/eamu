@@ -21,5 +21,13 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+     
+
+        $this->call([
+            MenuSeeder::class,     // 👈 FIRST
+            PageSeeder::class,
+            MenuItemSeeder::class, // 👈 DEPENDS ON MENUS old
+            MenuNodeSeeder::class,  // menu_nodes new
+        ]);
     }
 }
